@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عمر فوتبول | OMAR FOOTBALL FC — بداية جديدة من الصفر</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap');
+
+    :root {
+      --bg-base: #040b14;
+      --surface-card: #0a1728;
+      --accent-gold: #facc15;
+      --accent-sky: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, #0b223d 0%, var(--bg-base) 68%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(10, 23, 40, 0.88);
+      border: 1.5px solid rgba(56, 189, 248, 0.28);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .cover-poster {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+      background: #040c17;
+    }
+
+    .nav-pill {
+      background: rgba(15, 34, 58, 0.9);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      background: #173861;
+      color: #ffffff;
+    }
+
+    .nav-pill.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      border-color: #bae6fd;
+      box-shadow: 0 0 16px rgba(14, 165, 233, 0.4);
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0b243e;
+      color: #fde047;
+      border: 1px solid #38bdf8;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6">
+  <div id="toastBox" class="toast-msg"></div>
+
+  <div class="max-w-5xl mx-auto space-y-4">
+    <!-- شريط علوي بسيط -->
+    <header class="glass-panel px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">⚽</span>
+        <span class="text-base sm:text-lg font-black bg-gradient-to-r from-sky-300 to-yellow-300 bg-clip-text text-transparent">
+          عمر فوتبول | OMAR FOOTBALL FC
+        </span>
+        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+          نسخة بداية جديدة
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="px-3 py-1 rounded-full bg-slate-900 border border-white/10 text-xs font-extrabold">
+          💎 الجواهر: <strong id="hudGems" class="text-yellow-300">0</strong>
+        </span>
+        <span class="px-3 py-1 rounded-full bg-slate-900 border border-white/10 text-xs font-extrabold">
+          ⚡ نقاط البداية: <strong id="hudPoints" class="text-sky-300">0</strong>
+        </span>
+      </div>
+
+      <nav class="flex items-center gap-2">
+        <button class="nav-pill active" data-view="coverView">🏠 الواجهة</button>
+        <button class="nav-pill" data-view="starterView">🌱 النادي الأولي</button>
+      </nav>
+    </header>
+
+    <!-- الواجهة الرئيسية مع صورة الغلاف وتنزيل اللعبة -->
+    <section id="coverView" class="view-section active">
+      <div class="glass-panel p-4 sm:p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- صورة الغلاف المخصصة -->
+          <div class="lg:col-span-6">
+            <div class="cover-poster">
+              <svg viewBox="0 0 800 500" class="w-full h-auto block" role="img" aria-label="غلاف لعبة عمر فوتبول">
+                <defs>
+                  <linearGradient id="bgNight" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#041021" />
+                    <stop offset="60%" stop-color="#0a2542" />
+                    <stop offset="100%" stop-color="#051222" />
+                  </linearGradient>
+                  <radialGradient id="stadiumGlow" cx="50%" cy="20%" r="58%">
+                    <stop offset="0%" stop-color="#facc15" stop-opacity="0.38" />
+                    <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.12" />
+                    <stop offset="100%" stop-color="#040b14" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fef08a" />
+                    <stop offset="50%" stop-color="#f59e0b" />
+                    <stop offset="100%" stop-color="#78350f" />
+                  </linearGradient>
+                  <linearGradient id="jerseyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#0369a1" />
+                  </linearGradient>
+                </defs>
+
+                <!-- خلفية الاستاد الليلي -->
+                <rect width="800" height="500" fill="url(#bgNight)" />
+                <rect width="800" height="500" fill="url(#stadiumGlow)" />
+
+                <!-- كشافات الإضاءة -->
+                <polygon points="120,40 330,330 205,330" fill="#fef08a" opacity="0.07" />
+                <polygon points="680,40 470,330 595,330" fill="#7dd3fc" opacity="0.08" />
+                <polygon points="400,20 490,330 310,330" fill="#facc15" opacity="0.08" />
+
+                <rect x="98" y="28" width="44" height="16" rx="4" fill="#e2e8f0" opacity="0.85" />
+                <rect x="378" y="16" width="44" height="16" rx="4" fill="#e2e8f0" opacity="0.85" />
+                <rect x="658" y="28" width="44" height="16" rx="4" fill="#e2e8f0" opacity="0.85" />
+
+                <!-- المدرجات -->
+                <path d="M0,135 Q400,90 800,135 L800,245 Q400,205 0,245 Z" fill="#0f243d" opacity="0.9" />
+                <g fill="#38bdf8" opacity="0.35">
+                  <circle cx="110" cy="158" r="3" /><circle cx="160" cy="150" r="3" /><circle cx="220" cy="142" r="3" />
+                  <circle cx="290" cy="136" r="3" /><circle cx="510" cy="136" r="3" /><circle cx="580" cy="142" r="3" />
+                  <circle cx="640" cy="150" r="3" /><circle cx="690" cy="158" r="3" />
+                </g>
+
+                <!-- أرضية بداية خضراء -->
+                <polygon points="0,245 800,245 800,500 0,500" fill="#14532d" />
+                <polygon points="0,245 800,245 800,320 0,320" fill="#15803d" opacity="0.55" />
+
+                <!-- شعار الدرع الذهبي -->
+                <g transform="translate(642, 265)">
+                  <path d="M0,0 L96,0 L108,16 L108,82 L48,118 L-12,82 L-12,16 Z" fill="url(#crestGold)" stroke="#fef9c3" stroke-width="3" />
+                  <circle cx="48" cy="52" r="22" fill="#061220" opacity="0.88" />
+                  <text x="48" y="59" text-anchor="middle" fill="#facc15" font-size="22" font-weight="900">01</text>
+                </g>
+
+                <!-- شخصية المهاجم في بداية المشوار -->
+                <g transform="translate(225, 224)">
+                  <ellipse cx="22" cy="215" rx="66" ry="15" fill="#000000" opacity="0.45" />
+                  <path d="M4,118 L-15,198 L2,202 L22,126 Z" fill="#0f172a" />
+                  <path d="M36,118 L66,188 L84,180 L52,114 Z" fill="#1e293b" />
+                  <path d="M-12,38 Q22,26 56,38 L66,120 L-20,120 Z" fill="url(#jerseyGrad)" stroke="#facc15" stroke-width="3" />
+                  <text x="22" y="88" text-anchor="middle" fill="#fef08a" font-size="28" font-weight="900">1</text>
+                  <path d="M-12,44 L-40,90 L-26,98 L-4,62 Z" fill="#e6b38a" />
+                  <path d="M56,44 L92,76 L82,88 L48,62 Z" fill="#e6b38a" />
+                  <circle cx="22" cy="8" r="24" fill="#e6b38a" stroke="#fef08a" stroke-width="2.5" />
+                  <path d="M-2,-4 Q22,-22 46,-2 Q36,-10 22,-10 Q8,-10 -2,-4 Z" fill="#0f172a" />
+                </g>
+
+                <!-- كرة البداية -->
+                <g transform="translate(362, 386)">
+                  <circle cx="0" cy="0" r="34" fill="#facc15" opacity="0.2" />
+                  <circle cx="0" cy="0" r="23" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+                  <polygon points="0,-9 8,-3 5,7 -5,7 -8,-3" fill="#0f172a" />
+                </g>
+
+                <!-- لوحة العنوان -->
+                <rect x="18" y="432" width="764" height="50" rx="14" fill="#040c17" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.45" />
+                <text x="762" y="463" text-anchor="end" fill="#facc15" font-size="22" font-weight="900">عمر فوتبول | OMAR FOOTBALL FC</text>
+                <text x="36" y="463" text-anchor="start" fill="#7dd3fc" font-size="16" font-weight="800">بداية جديدة من الصفر • بدون ملعب</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- تفاصيل البداية وتنزيل اللعبة -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-black">
+              <span>🌱</span>
+              <span>إعداد جديد بالكامل من الصفر</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-black text-white leading-snug">
+              واجهة لعبة <span class="text-yellow-400">عمر فوتبول</span> — نسخة بداية جديدة تماماً
+            </h1>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              هذه النسخة تبدأ من الصفر دون أي ملعب أو مباراة أو رصيد سابق. يمكنك تنزيل ملف اللعبة المستقل <span class="text-yellow-300 font-bold">OMAR_FOOTBALL_FC.html</span> مباشرة أو الانتقال إلى قسم <span class="text-sky-300 font-bold">النادي الأولي</span> لبدء تأسيس ناديك خطوة بخطوة.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button id="downloadStandaloneBtn" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black px-6 py-3 rounded-2xl text-sm cursor-pointer shadow-lg transition active:scale-95 flex items-center gap-2">
+                <span>⬇️</span>
+                <span>تنزيل اللعبة (OMAR_FOOTBALL_FC.html)</span>
+              </button>
+
+              <button id="openStarterTabBtn" class="bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950 font-black px-5 py-3 rounded-2xl text-sm cursor-pointer shadow-lg transition active:scale-95 flex items-center gap-2">
+                <span>🌱</span>
+                <span>ابدأ تأسيس النادي</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 pt-2 text-center">
+              <div class="p-3 rounded-2xl bg-slate-900/90 border border-white/10">
+                <div class="text-base font-black text-yellow-300" id="statGoalsZero">0</div>
+                <div class="text-[11px] text-slate-400">أهداف البداية</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-900/90 border border-white/10">
+                <div class="text-base font-black text-sky-300" id="statRosterCount">0</div>
+                <div class="text-[11px] text-slate-400">لاعبو النادي</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-900/90 border border-white/10">
+                <div class="text-base font-black text-emerald-400">100%</div>
+                <div class="text-[11px] text-slate-400">ملف HTML مستقل</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم النادي الأولي (بداية نظيفة بدون ملعب) -->
+    <section id="starterView" class="view-section">
+      <div class="glass-panel p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <h2 class="text-lg font-black text-sky-300 m-0">🌱 تأسيس النادي الأولي (من الصفر)</h2>
+            <p class="text-xs text-slate-400 mt-1">ابدأ بإضافة موارد البداية أو ضم أول لاعب مبتدئ إلى ناديك الجديد.</p>
+          </div>
+          <button id="resetFreshBtn" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 font-bold px-3.5 py-2 rounded-xl text-xs cursor-pointer">
+            ↺ إعادة الضبط إلى الصفر
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-white/10 space-y-3">
+            <h3 class="text-sm font-black text-yellow-300 m-0">💎 منحة البداية الأولية</h3>
+            <p class="text-xs text-slate-300">أضف رصيد بداية بسيط (+100 جوهرة و +10 نقاط) لتجربة البداية الجديدة.</p>
+            <button id="grantStarterPackBtn" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-4 py-2.5 rounded-xl text-xs cursor-pointer">
+              + إضافة منحة البداية (+100 💎 / +10 ⚡)
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-white/10 space-y-3">
+            <h3 class="text-sm font-black text-sky-300 m-0">👤 ضم لاعب مبتدئ جديد</h3>
+            <p class="text-xs text-slate-300">أضف لاعباً صاعداً إلى قائمة ناديك التي تبدأ فارغة من أي لاعبين سابقين.</p>
+            <button id="recruitRookieBtn" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-black px-4 py-2.5 rounded-xl text-xs cursor-pointer">
+              + ضم لاعب مبتدئ جديد
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-black text-white mb-2.5">📋 قائمة النادي الحالية</h3>
+          <div id="starterRosterList" class="space-y-2">
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-dashed border-white/15 text-center text-xs text-slate-400">
+              النادي فارغ حالياً — أنت تبدأ من الصفر تماماً.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // حالة بداية جديدة بالكامل من الصفر بدون ملعب أو مباراة
+    const freshState = {
+      gems: 0,
+      points: 0,
+      goals: 0,
+      roster: []
+    };
+
+    const ROOKIE_CANDIDATES = [
+      { name: 'عمر صاعد', pos: 'ST', ovr: 75 },
+      { name: 'كريم ناشئ', pos: 'CM', ovr: 74 },
+      { name: 'طارق حارس', pos: 'GK', ovr: 73 },
+      { name: 'ياسين مدافع', pos: 'CB', ovr: 74 }
+    ];
+
+    let rookieCursor = 0;
+
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      box.textContent = message;
+      box.style.display = 'block';
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => {
+        box.style.display = 'none';
+      }, 2200);
+    }
+
+    function renderFreshUI() {
+      document.getElementById('hudGems').textContent = freshState.gems;
+      document.getElementById('hudPoints').textContent = freshState.points;
+      document.getElementById('statGoalsZero').textContent = freshState.goals;
+      document.getElementById('statRosterCount').textContent = freshState.roster.length;
+
+      const listEl = document.getElementById('starterRosterList');
+      if (freshState.roster.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-dashed border-white/15 text-center text-xs text-slate-400">
+            النادي فارغ حالياً — أنت تبدأ من الصفر تماماً.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = freshState.roster.map((player, idx) => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-white/10 text-xs">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-sky-500/20 text-sky-300 font-black flex items-center justify-center">${idx + 1}</span>
+            <div>
+              <div class="font-black text-white text-sm">${player.name}</div>
+              <div class="text-slate-400">المركز: <strong class="text-sky-300">${player.pos}</strong></div>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-yellow-400/15 text-yellow-300 font-black">OVR ${player.ovr}</span>
+        </div>
+      `).join('');
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === viewId);
+      });
+    }
+
+    document.querySelectorAll('.nav-pill').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById('openStarterTabBtn').addEventListener('click', () => {
+      switchView('starterView');
+    });
+
+    document.getElementById('grantStarterPackBtn').addEventListener('click', () => {
+      freshState.gems += 100;
+      freshState.points += 10;
+      renderFreshUI();
+      showToast('💎 تمت إضافة منحة البداية (+100 جواهر / +10 نقاط)');
+    });
+
+    document.getElementById('recruitRookieBtn').addEventListener('click', () => {
+      const pick = ROOKIE_CANDIDATES[rookieCursor % ROOKIE_CANDIDATES.length];
+      rookieCursor++;
+      freshState.roster.push({ ...pick });
+      renderFreshUI();
+      showToast(`👤 تم ضم ${pick.name} إلى النادي`);
+    });
+
+    document.getElementById('resetFreshBtn').addEventListener('click', () => {
+      freshState.gems = 0;
+      freshState.points = 0;
+      freshState.goals = 0;
+      freshState.roster = [];
+      rookieCursor = 0;
+      renderFreshUI();
+      showToast('↺ تمت إعادة الضبط إلى الصفر');
+    });
+
+    document.getElementById('downloadStandaloneBtn').addEventListener('click', () => {
+      try {
+        const sourceHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([sourceHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = 'OMAR_FOOTBALL_FC.html';
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('⬇️ تم تنزيل ملف اللعبة: OMAR_FOOTBALL_FC.html');
+      } catch (e) {
+        showToast('تعذر تنزيل الملف مباشرة في هذا المتصفح');
+      }
+    });
+
+    renderFreshUI();
+  </script>
+</body>
+</html>
